@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 模式选择 -->
+  <view class="mode-selector card">
+    <view class="mode-item {{mode === '批改打分润色' ? 'active' : ''}}" bindtap="selectMode" data-mode="批改打分润色">
+      <text class="mode-icon">✏️</text>
+      <text class="mode-text">批改打分润色</text>
+    </view>
+    <view class="mode-item {{mode === '原创写作' ? 'active' : ''}}" bindtap="selectMode" data-mode="原创写作">
+      <text class="mode-icon">📝</text>
+      <text class="mode-text">原创写作</text>
+    </view>
+  </view>
+
+  <!-- 学段选择 -->
+  <view class="input-wrapper">
+    <view class="input-label">选择学段</view>
+    <picker mode="selector" range="{{gradeTypes}}" value="{{gradeTypeIndex}}" bindchange="onGradeChange">
+      <view class="picker-view">
+        {{gradeTypes[gradeTypeIndex]}} <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 批改模式 -->
+  <view wx:if="{{mode === '批改打分润色'}}">
+    <!-- 作文题目 -->
+    <view class="input-wrapper">
+      <view class="input-label">作文题目（选填）</view>
+      <input class="input-field" placeholder="请输入作文题目" value="{{title}}" bindinput="onTitleInput" />
+    </view>
+
+    <!-- 作文内容 -->
+    <view class="input-wrapper">
+      <view class="input-label">作文内容 <text style="color: #F5222D;">*</text></view>
+      <textarea class="textarea-field" placeholder="请输入或粘贴作文内容..." value="{{content}}" bindinput="onContentInput" maxlength="5000" show-confirm-bar="{{false}}" auto-height />
+      <view class="char-count">{{content.length}}/5000</view>
+    </view>
+
+    <!-- OCR识别按钮 -->
+    <button class="btn-secondary" style="margin-bottom: 30rpx;" bindtap="chooseImage">
+    📷 拍照识别
+    </button>
+  </view>
+
+  <!-- 原创写作模式 -->
+  <view wx:if="{{mode === '原创写作'}}">
+    <!-- 作文题目 -->
+    <view class="input-wrapper">
+      <view class="input-label">作文题目 <text style="color: #F5222D;">*</text></view>
+    <input class="input-field" placeholder="请输入作文题目" value="{{title}}" bindinput="onTitleInput" />
+    </view>
+
+    <!-- 写作要求 -->
+    <view class="input-wrapper">
+      <view class="input-label">写作要求（选填）</view>
+      <textarea class="textarea-field" placeholder="例如：记叙文，不少于600字，要有真情实感" value="{{requirements}}" bindinput="onRequirementsInput" maxlength="500" show-confirm-bar="{{false}}" />
+    </view>
+
+    <!-- 字数要求 -->
+    <view class="input-wrapper">
+      <view class="input-label">字数要求（选填）</view>
+      <input class="input-field" type="number" placeholder="例如：600" value="{{wordCount}}" bindinput="onWordCountInput" />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <button class="btn-primary" bindtap="submit" disabled="{{submitting}}">
+    {{submitting ? '提交中...' : '提交批改'}}
+  </button>
+</view>

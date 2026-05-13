@@ -1,0 +1,131 @@
+.info-card {
+  margin-bottom: 20rpx;
+}
+
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.info-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  flex: 1;
+}
+
+.info-meta {
+  display: flex;
+  gap: 20rpx;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 分数卡片 */
+.score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50rpx;
+  margin-bottom: 20rpx;
+}
+
+.score-circle {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  border: 8rpx solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.score-value {
+  font-size: 80rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 28rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.score-level {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+/* 内容区域 */
+.section {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.error-content,
+.polished-content,
+.suggestions-content,
+.original-content {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.error-content {
+  background: #FFF7E6;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #FA8C16;
+}
+
+.polished-content {
+  background: #F0F9FF;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.suggestions-content {
+  background: #F6FFED;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #52C41A;
+}
+
+.original-content {
+  background: #FAFAFA;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.copy-btn {
+  margin-top: 20rpx;
+  background: #4A90E2;
+  color: #FFFFFF;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  font-size: 26rpx;
+}
+
+/* 底部操作 */
+.actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+  padding-bottom: 40rpx;
+}
+
+.actions button {
+  flex: 1;
+}

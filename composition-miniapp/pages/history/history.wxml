@@ -1,0 +1,65 @@
+<view class="container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <picker mode="selector" range="{{modes}}" value="{{modeIndex}}" bindchange="onModeChange">
+      <view class="filter-item">
+        {{modes[modeIndex]}} <text class="filter-arrow">▼</text>
+      </view>
+    </picker>
+    <picker mode="selector" range="{{statuses}}" value="{{statusIndex}}" bindchange="onStatusChange">
+      <view class="filter-item">
+        {{statuses[statusIndex]}} <text class="filter-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 列表 -->
+  <view wx:if="{{list.length > 0}}">
+    <view class="history-item card" wx:for="{{list}}" wx:key="compositionId" bindtap="viewDetail" data-id="{{item.compositionId}}">
+    <view class="item-header">
+        <text class="item-title">{{item.title || '未命名作文'}}</text>
+        <view class="item-score" wx:if="{{item.score}}" style="color: {{item.scoreColor}};">
+          {{item.score}}分
+        </view>
+      </view>
+
+      <view class="item-content">
+        <text class="item-text">{{item.originalContent}}</text>
+      </view>
+
+      <view class="item-footer">
+        <view class="item-tags">
+          <view class="tag tag-{{item.mode === '批改打分润色' ? 'primary' : 'warning'}}">
+       {{item.mode === '批改打分润色' ? '批改' : '原创'}}
+          </view>
+          <view class="tag tag-primary">{{item.gradeType}}</view>
+        </view>
+
+        <view class="item-meta">
+          <text class="item-time">{{item.createTime}}</text>
+          <view class="item-status">
+            <text wx:if="{{item.status === '0'}}">⏳ 待处理</text>
+            <text wx:if="{{item.status === '1'}}">🔄 处理中</text>
+          <text wx:if="{{item.status === '2'}}" style="color: #52C41A;">✅ 已完成</text>
+            <text wx:if="{{item.status === '3'}}" style="color: #F5222D;">❌ 失败</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+    <text wx:if="{{loadingMore}}">加载中...</text>
+      <text wx:else bindtap="loadMore">加载更多</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty">
+    <text class="empty-icon">📚</text>
+    <text class="empty-text">暂无历史记录</text>
+    <button class="btn-primary" style="margin-top: 40rpx; width: 400rpx;" bindtap="goSubmit">
+      开始批改
+    </button>
+  </view>
+</view>

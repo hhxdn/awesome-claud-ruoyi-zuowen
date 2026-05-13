@@ -1,0 +1,74 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{!composition}}" class="empty">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">作文不存在</text>
+  </view>
+
+  <view wx:else>
+    <!-- 作文信息 -->
+    <view class="info-card card">
+      <view class="info-header">
+        <text class="info-title">{{composition.title || '未命名作文'}}</text>
+     <view class="tag tag-{{composition.mode === '批改打分润色' ? 'primary' : 'warning'}}">
+          {{composition.mode === '批改打分润色' ? '批改' : '原创'}}
+      </view>
+      </view>
+      <view class="info-meta">
+        <text>{{composition.gradeType}}</text>
+        <text>{{composition.createTime}}</text>
+      </view>
+    </view>
+
+    <!-- 分数卡片 -->
+    <view wx:if="{{result && result.score}}" class="score-card card">
+      <view class="score-circle" style="border-color: {{scoreColor}};">
+      <text class="score-value" style="color: {{scoreColor}};">{{result.score}}</text>
+        <text class="score-label">分</text>
+      </view>
+      <view class="score-level" style="color: {{scoreColor}};">{{scoreLevel}}</view>
+    </view>
+
+    <!-- 错误标注 -->
+    <view wx:if="{{result && result.errorAnnotations}}" class="section card">
+      <view class="section-title">📌 错误标注</view>
+    <view class="error-content">
+        <text>{{result.errorAnnotations}}</text>
+      </view>
+    </view>
+
+    <!-- 润色后作文 -->
+    <view wx:if="{{result && result.polishedContent}}" class="section card">
+      <view class="section-title">✨ {{composition.mode === '批改打分润色' ? '润色后作文' : '原创作文'}}</view>
+      <view class="polished-content">
+        <text>{{result.polishedContent}}</text>
+      </view>
+      <button class="copy-btn" bindtap="copyContent">📋 复制全文</button>
+    </view>
+
+    <!-- 提分建议 -->
+    <view wx:if="{{result && result.suggestions}}" class="section card">
+      <view class="section-title">💡 提分建议</view>
+      <view class="suggestions-content">
+        <text>{{result.suggestions}}</text>
+      </view>
+    </view>
+
+    <!-- 原文 -->
+    <view wx:if="{{composition.mode === '批改打分润色'}}" class="section card">
+      <view class="section-title">📄 原文</view>
+      <view class="original-content">
+        <text>{{composition.originalContent}}</text>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="actions">
+      <button class="btn-secondary" bindtap="goBack">返回</button>
+      <button class="btn-primary" bindtap="submitAgain">再批改一篇</button>
+    </view>
+  </view>
+</view>
