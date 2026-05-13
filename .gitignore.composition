@@ -1,0 +1,35 @@
+# 作文批改项目特定忽略文件
+
+# 环境变量
+.env
+.env.local
+
+# Claude API配置
+**/application-druid.yml.bak
+
+# 用户上传文件
+/uploads/
+/profile/
+
+# 日志文件
+/logs/
+*.log
+
+# 临时文件
+/tmp/
+*.tmp
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+
+# 数据库备份
+*.sql.bak
+*.sql.backup

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MiniCompositionResultMapper">
+
+    <resultMap type="com.ruoyi.system.domain.MiniCompositionResult" id="MiniCompositionResultResult">
+        <id property="resultId" column="result_id"/>
+        <result property="compositionId" column="composition_id"/>
+        <result property="score" column="score"/>
+     <result property="errorAnnotations" column="error_annotations"/>
+        <result property="polishedContent" column="polished_content"/>
+        <result property="suggestions" column="suggestions"/>
+     <result property="aiModel" column="ai_model"/>
+        <result property="tokensUsed" column="tokens_used"/>
+        <result property="processTime" column="process_time"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="selectResultVo">
+        select result_id, composition_id, score, error_annotations, polished_content,
+               suggestions, ai_model, tokens_used, process_time, create_time
+        from mini_composition_result
+  </sql>
+
+    <select id="selectResultById" parameterType="Long" resultMap="MiniCompositionResultResult">
+        <include refid="selectResultVo"/>
+        where result_id = #{resultId}
+    </select>
+
+    <select id="selectResultByCompositionId" parameterType="Long" resultMap="MiniCompositionResultResult">
+        <include refid="selectResultVo"/>
+     where composition_id = #{compositionId}
+    </select>
+
+    <insert id="insertResult" parameterType="com.ruoyi.system.domain.MiniCompositionResult" useGeneratedKeys="true" keyProperty="resultId">
+        insert into mini_composition_result
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="compositionId != null">composition_id,</if>
+            <if test="score != null">score,</if>
+            <if test="errorAnnotations != null">error_annotations,</if>
+            <if test="polishedContent != null">polished_content,</if>
+            <if test="suggestions != null">suggestions,</if>
+            <if test="aiModel != null">ai_model,</if>
+            <if test="tokensUsed != null">tokens_used,</if>
+            <if test="processTime != null">process_time,</if>
+            create_time
+        </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+         <if test="compositionId != null">#{compositionId},</if>
+            <if test="score != null">#{score},</if>
+            <if test="errorAnnotations != null">#{errorAnnotations},</if>
+            <if test="polishedContent != null">#{polishedContent},</if>
+            <if test="suggestions != null">#{suggestions},</if>
+          <if test="aiModel != null">#{aiModel},</if>
+            <if test="tokensUsed != null">#{tokensUsed},</if>
+          <if test="processTime != null">#{processTime},</if>
+            now()
+        </trim>
+    </insert>
+
+    <update id="updateResult" parameterType="com.ruoyi.system.domain.MiniCompositionResult">
+        update mini_composition_result
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="score != null">score = #{score},</if>
+            <if test="errorAnnotations != null">error_annotations = #{errorAnnotations},</if>
+            <if test="polishedContent != null">polished_content = #{polishedContent},</if>
+            <if test="suggestions != null">suggestions = #{suggestions},</if>
+            <if test="tokensUsed != null">tokens_used = #{tokensUsed},</if>
+            <if test="processTime != null">process_time = #{processTime},</if>
+        </trim>
+        where result_id = #{resultId}
+    </update>
+
+    <delete id="deleteResultById" parameterType="Long">
+        delete from mini_composition_result where result_id = #{resultId}
+    </delete>
+    <delete id="deleteResultByCompositionId" parameterType="Long">
+        delete from mini_composition_result where composition_id = #{compositionId}
+    </delete>
+
+</mapper>

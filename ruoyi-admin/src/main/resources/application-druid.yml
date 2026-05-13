@@ -59,3 +59,9 @@ spring:
                 wall:
                     config:
                         multi-statement-allow: true
+# Claude API配置
+claude:
+    api:
+        key: ${CLAUDE_API_KEY:}
+        url: https://api.anthropic.com/v1/messages
+        model: claude-sonnet-4-6
